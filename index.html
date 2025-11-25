@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>匹克球課程選單</title>
+
+    <!-- LIFF SDK -->
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+
+    <style>
+        body {
+            background: #f6f3eb;
+            font-family: "Arial", sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            margin-top: 10px;
+            font-size: 28px;
+            color: #333;
+        }
+
+        .btn {
+            background: #4b77be;
+            color: white;
+            width: 85%;
+            padding: 18px;
+            margin: 15px auto;
+            border-radius: 12px;
+            font-size: 22px;
+            border: none;
+            cursor: pointer;
+            display: block;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .price {
+            font-size: 18px;
+            margin-left: 10px;
+            color: #fffbea;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>匹克球課程選單</h1>
+
+    <button class="btn" onclick="showPrice('體驗', 250)">
+        ① 體驗 <span class="price">250 元</span>
+    </button>
+
+    <button class="btn" onclick="showPrice('新手', 300)">
+        ② 新手 <span class="price">300 元</span>
+    </button>
+
+    <button class="btn" onclick="showPrice('進階', 400)">
+        ③ 進階 <span class="price">400 元</span>
+    </button>
+
+    <button class="btn" onclick="showPrice('球敘', 600)">
+        ④ 球敘 <span class="price">600 元</span>
+    </button>
+
+
+    <script>
+        // *** STEP 1 ***
+        // TODO: GitHub Pages 開好後，會填入你的 LIFF ID
+        const LIFF_ID = "YOUR_LIFF_ID_HERE";
+
+        async function initLiff() {
+            await liff.init({ liffId: LIFF_ID });
+        }
+
+        initLiff();
+
+        function showPrice(name, price) {
+            alert(`${name} 課程價格：${price} 元`);
+        }
+    </script>
+
+</body>
+</html>
